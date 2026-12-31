@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>今井 崇陽｜ポートフォリオ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{--bg:#0a0a0a;--ink:#f5f5f2;--sub:#a3a39c;--line:#2a2a2a;--y:#ffd91a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-weight:900;line-height:1.3;margin:0;word-break:auto-phrase;text-wrap:balance}
+h1{font-size:clamp(42px,8.4vw,104px);letter-spacing:-.01em}
+h2{font-size:clamp(34px,5.6vw,68px);margin-bottom:56px}
+p{margin:0}
+section{padding:clamp(96px,14vw,180px) 0 0;scroll-margin-top:0}
+.note{font-size:13px;color:var(--sub);margin-top:32px}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(10,10,10,.86);backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:60px;font-size:14px;font-weight:700;white-space:nowrap}
+nav b{margin-right:auto}
+nav a{text-decoration:none;color:var(--sub)}
+nav a:hover{color:var(--ink)}
+
+.hero{padding-top:clamp(72px,13vw,160px)}
+.hero h1 span{color:var(--y)}
+.hero .intro{max-width:34em;color:var(--sub);font-size:clamp(16px,1.8vw,19px);margin-top:32px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:72px;border-top:1px solid var(--line)}
+.stats div{padding:28px 16px 0 0}
+.stats b{display:block;font-size:clamp(30px,5.4vw,66px);font-weight:900;line-height:1.2}
+.stats span{font-size:13px;color:var(--sub)}
+
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:80px 40px}
+.work{text-align:center;width:calc((100% - 80px)/3)}
+.phone{width:min(100%,290px);margin:0 auto;padding:22px 9px 9px;background:#1c1c1c;border:1px solid #3a3a3a;border-radius:40px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.6);transition:transform .25s}
+.phone::before{content:"";position:absolute;top:9px;left:50%;width:56px;height:5px;margin-left:-28px;border-radius:9px;background:#3d3d3d}
+.phone:hover{transform:translateY(-8px)}
+.screen{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000}
+.screen video,.screen img{width:100%;height:100%;object-fit:cover;display:block}
+.screen img{display:none}
+.play{position:absolute;right:12px;bottom:12px;border:0;border-radius:99px;background:rgba(0,0,0,.75);color:#fff;font-family:inherit;font-size:13px;font-weight:700;padding:8px 14px;cursor:pointer}
+.play[hidden]{display:none}
+.res{font-size:clamp(24px,2.6vw,32px);font-weight:900;margin-top:24px;line-height:1.3}
+.sub{font-size:13px;color:var(--sub)}
+.work h3{font-size:17px;margin:12px 0 10px}
+.how{text-align:left;font-size:14px;line-height:1.7;max-width:290px;margin:0 auto}
+.how div{display:grid;grid-template-columns:3em 1fr;padding:8px 0;border-top:1px solid var(--line)}
+.how b{color:var(--y)}
+
+.doing{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px;padding-bottom:clamp(96px,14vw,180px)}
+.doing div{border-top:1px solid var(--line);padding-top:20px}
+.doing h3{font-size:22px;color:var(--y);margin-bottom:8px}
+.doing p{color:var(--sub)}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--sub)}
+
+.js .fade{opacity:0;transform:translateY(48px);transition:opacity .7s ease,transform .7s ease}
+.js .fade.in{opacity:1;transform:none}
+
+@media(max-width:900px){.grid{gap:64px 20px}.work{width:calc((100% - 20px)/2)}.doing{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+  .work{width:100%}
+  .doing{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr;margin-top:48px}
+  .stats div{padding-top:20px}
+  nav .wrap{gap:14px;font-size:12px;padding:0 16px}
+}
+@media print{
+  nav,.play,.screen video{display:none!important}
+  .screen img{display:block}
+  .js .fade{opacity:1;transform:none}
+  section{padding-top:40px}
+  .work,.doing div{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* ---- ガラス風デザイン ---- */
+:root{--bg:#070914;--sub:#b9bdd0;--line:rgba(255,255,255,.14)}
+html{background:var(--bg)}
+body{background:transparent}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.bg i:nth-child(1){left:-22vmax;top:-20vmax;background:radial-gradient(closest-side,#6d4bff,transparent)}
+.bg i:nth-child(2){right:-24vmax;top:6vmax;background:radial-gradient(closest-side,#00b7d9,transparent);animation-delay:-6s}
+.bg i:nth-child(3){left:6vmax;bottom:-30vmax;background:radial-gradient(closest-side,#e0458f,transparent);animation-delay:-11s}
+.bg i:nth-child(4){right:2vmax;bottom:-18vmax;width:40vmax;height:40vmax;background:radial-gradient(closest-side,#ff9a3d,transparent);animation-delay:-3s}
+@keyframes drift{to{transform:translate(9vmax,7vmax) scale(1.18)}}
+
+.glass{position:relative;isolation:isolate;background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 45%,rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.16);border-radius:28px;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.35)}
+
+nav{top:12px;background:none;backdrop-filter:none;margin-top:12px}
+nav .wrap{height:56px;border-radius:99px;max-width:1072px;margin:0 auto;padding:0 28px;width:calc(100% - 48px)}
+.hero{padding-top:clamp(56px,10vw,128px)}
+.hero h1 span{color:transparent;background:linear-gradient(100deg,#ffe36b,#ff9ec4 45%,#8fe6ff);-webkit-background-clip:text;background-clip:text}
+.stats{border-top:0;gap:20px}
+.stats div{padding:26px 26px}
+
+.grid{gap:32px 24px}
+.work{width:calc((100% - 48px)/3)}
+.card{height:100%;padding:20px 18px 24px;}
+.phone{width:100%;max-width:290px;padding:7px;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 24px 44px rgba(0,0,0,.45)}
+.phone::before{display:none}
+.phone:hover{transform:none}
+.screen{border-radius:33px}
+.play{background:rgba(20,22,40,.45);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px) saturate(160%);-webkit-backdrop-filter:blur(10px) saturate(160%)}
+.how b{color:#ffe36b}
+
+.doing{gap:20px}
+.doing .glass{border-top:1px solid rgba(255,255,255,.16);padding:26px}
+.doing h3{color:var(--ink)}
+footer{border-top:1px solid var(--line)}
+
+
+@media(max-width:900px){.grid{gap:24px 16px}.work{width:calc((100% - 16px)/2)}}
+@media(max-width:600px){
+  .work{width:100%}
+  .stats{gap:12px}
+  .stats div{padding:20px 22px}
+  nav .wrap{width:calc(100% - 24px);padding:0 16px;gap:12px}
+}
+@media print{.bg,.orb,.motion,.bar{display:none!important}html,body{background:#070914}.card{transform:none}}
+/* ---- HUD風の演出 ---- */
+:root{--bg:#050406;--hot:#ff8a2a}
+.bg i{opacity:.6;animation-duration:9s}
+.bg i:nth-child(1){background:radial-gradient(closest-side,#ff3d81,transparent);animation-name:roam1}
+.bg i:nth-child(2){background:radial-gradient(closest-side,#ff8a2a,transparent);animation-name:roam2}
+.bg i:nth-child(3){background:radial-gradient(closest-side,#ff5fa8,transparent);animation-name:roam2;animation-duration:12s}
+.bg i:nth-child(4){background:radial-gradient(closest-side,#ffb13d,transparent);animation-name:roam1;animation-duration:7s}
+@keyframes roam1{50%{transform:translate(28vmax,16vmax) scale(1.3)}100%{transform:translate(8vmax,34vmax) scale(.85)}}
+@keyframes roam2{50%{transform:translate(-30vmax,18vmax) scale(.8)}100%{transform:translate(-12vmax,-16vmax) scale(1.25)}}
+.bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 0;transform:scaleX(0);z-index:10;background:linear-gradient(90deg,#ff3d81,#ff8a2a,#ffe36b);box-shadow:0 0 16px #ff8a2a}
+.still .bg i{animation-play-state:paused}
+.motion{position:fixed;right:14px;bottom:14px;z-index:8;border:1px solid rgba(255,255,255,.3);border-radius:99px;background:rgba(10,8,14,.7);color:#fff;font:700 12px/1 inherit;font-family:inherit;padding:10px 14px;cursor:pointer}
+
+.hero-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:center}
+.hero-top h1{font-size:clamp(40px,6.6vw,84px)}
+.orb{position:relative;aspect-ratio:1;width:100%}
+.orb canvas{position:absolute;inset:0;width:100%;height:100%}
+
+.eyebrow{display:block;font:700 12px/1.4 Consolas,"Courier New",monospace;letter-spacing:.24em;color:var(--hot);margin-bottom:10px}
+/* 四隅の照準マーク */
+.card::before,.stats .glass::before,.doing .glass::before{content:"";position:absolute;inset:9px;pointer-events:none;opacity:.55;--l:linear-gradient(#fff,#fff);background:var(--l) 0 0/14px 1px,var(--l) 0 0/1px 14px,var(--l) 100% 0/14px 1px,var(--l) 100% 0/1px 14px,var(--l) 0 100%/14px 1px,var(--l) 0 100%/1px 14px,var(--l) 100% 100%/14px 1px,var(--l) 100% 100%/1px 14px;background-repeat:no-repeat}
+
+/* スクロールで、ふわっと現れる */
+.js .fade{opacity:0;transform:translateY(32px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.22,.61,.36,1)}
+.js .fade.in{opacity:1;transform:none}
+
+@media(max-width:760px){.hero-top{grid-template-columns:1fr}.orb{order:-1;max-width:340px;margin:0 auto}}
+/* 明るい映像の上でもメニューが読めるようにする */
+nav .wrap.glass{background:rgba(12,9,16,.72)}
+/* 一番上の見出しの後ろには光の丸を出さず、下へ進むと現れる */
+.bg{opacity:0;transition:opacity .4s ease}
+#types .doing{padding-bottom:0}
+.type{display:inline-block;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:3px 14px;margin-bottom:14px}
+/* 7枚でも端が空かないように中央寄せで並べる */
+#types .doing{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+#types .doing>div{width:calc((100% - 60px)/4)}
+@media(max-width:900px){#types .doing>div{width:calc((100% - 20px)/2)}}
+@media(max-width:600px){#types .doing>div{width:100%}}
+/* 改善の実例 */
+.lead{font-size:clamp(16px,2vw,20px);margin:0 0 28px}
+.doing.ab{grid-template-columns:repeat(2,1fr);padding-bottom:28px}
+.ab b{display:block;font-size:clamp(34px,5.4vw,66px);font-weight:900;line-height:1.3;margin-top:16px}
+.ab .win{border-color:rgba(255,227,107,.75)}
+.ab .win b{color:#ffe36b}
+@media(max-width:600px){.doing.ab{grid-template-columns:1fr}}
+/* 自己紹介 */
+#doing .doing{padding-bottom:0}
+#profile{padding-bottom:clamp(96px,14vw,180px)}
+.about{padding:32px}
+.about h3{font-size:26px;margin-bottom:12px}
+.about dl{display:grid;grid-template-columns:6em 1fr;gap:12px 16px;margin:24px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.about dt{color:#ffe36b;font-weight:700}
+.about dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:600px){nav .wrap{gap:8px;font-size:11px}nav b{font-size:12px}nav a[href='#results']{display:none}}
+/* 経歴 */
+.about h4{font-size:18px;margin:32px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
+.history{list-style:none;margin:0;padding:0}
+.history li{display:grid;grid-template-columns:9em 1fr;gap:16px;padding:14px 0}
+.history time{color:#ffe36b;font-weight:700;font-size:14px}
+.history b{display:block}
+@media(max-width:600px){.history li{grid-template-columns:1fr;gap:2px}.history time br{display:none}.about{padding:24px 20px}.about dl{grid-template-columns:1fr;gap:2px}.about dd{margin-bottom:12px}}
+/* デザイン */
+.kv{display:grid;gap:20px;margin-bottom:20px}
+.kv.posters{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin-left:auto;margin-right:auto}
+.kv.visuals{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kv figure{margin-top:0;margin-bottom:0;padding:12px}
+.kv.posters figure{margin-left:0;margin-right:0}
+.kv.visuals figure{margin-left:0;margin-right:0}
+.kv img{display:block;width:100%;height:auto;border-radius:10px}
+.kv figcaption{font-size:13px;margin-top:10px}
+@media(max-width:700px){.kv.visuals{grid-template-columns:1fr}.kv.posters{gap:10px}.kv.posters figure{padding:6px}nav a[href='#doing']{display:none}}
+/* GAMEZINE */
+.yt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:820px;margin:0 auto 20px}
+.yt figure{margin:0;padding:12px}
+.yt .thumb{display:block;position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:10px;background:#111}
+.yt img{width:100%;height:100%;object-fit:cover;display:block}
+.yt i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-style:normal;display:grid;place-items:center}
+.yt figcaption{font-size:13px;margin-top:10px}
+@media(max-width:700px){.yt{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.yt figure{padding:6px}}
+/* 初めて見る人向けの構成 */
+nav b a{color:inherit;text-decoration:none}
+.hero .who{font-size:clamp(20px,2.8vw,32px);font-weight:900;margin-top:16px}
+.hero .who span{color:#ffe36b}
+.index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.index a{display:block;padding:14px;text-decoration:none}
+.index img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:18px}
+.index span{display:block;padding:14px 6px 4px}
+.index em,.chapter em{display:block;font:700 13px/1.4 Consolas,"Courier New",monospace;letter-spacing:.2em;color:var(--hot)}
+.index b{display:block;font-size:20px;font-weight:900;line-height:1.4;margin:4px 0}
+.index small{display:block;font-size:13px;color:var(--sub);line-height:1.6}
+.index i{display:block;font-style:normal;font-size:13px;font-weight:700;color:#ffe36b;margin-top:8px}
+.chapter{scroll-margin-top:0}
+.chapter em{font-size:clamp(40px,7vw,80px);letter-spacing:0;line-height:1;padding-top:28px;border-top:1px solid var(--line)}
+.chapter h2{margin:8px 0 12px}
+.chapter .meta{color:#ffe36b;font-weight:700;font-size:14px;margin-bottom:12px}
+.chapter p:last-child{max-width:40em;font-size:clamp(15px,1.8vw,18px)}
+.sub-sec{padding-top:40px}
+.sub-sec .stats{margin-top:0}
+#types,#works,#improve{padding-top:clamp(72px,9vw,112px)}
+#types h2,#works h2,#improve h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:28px}
+@media(max-width:700px){.index{grid-template-columns:1fr;gap:12px;margin-top:32px}.index a{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center}.index span{padding:0}.index b{font-size:17px}}
+.hero{padding-top:32px}
+.hero .orb{max-width:250px;justify-self:center}
+.hero .intro{margin-top:8px}
+.index{margin-top:28px}
+.index img{aspect-ratio:4/5}
+@media(max-width:760px){.hero .orb{max-width:220px}}
+@media(max-width:600px){.hero .who{font-size:18px}.index img{aspect-ratio:4/5}}
+nav .wrap{justify-content:center;gap:clamp(18px,5vw,48px)}
+.yt-more{text-align:center;margin:0}
+.label{font-size:12px;font-weight:700;color:var(--sub);margin-top:22px}
+.res{margin-top:2px}
+#doing .doing{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+#doing .doing>div{width:calc((100% - 40px)/3)}
+@media(max-width:900px){#doing .doing>div{width:calc((100% - 20px)/2)}}
+@media(max-width:600px){#doing .doing>div{width:100%}}
+.case{font-size:clamp(19px,2.4vw,26px);color:#ffe36b;margin:0 0 10px}
+.case.second{margin-top:72px}
+.index strong{display:block;font-size:20px;line-height:1.4}
+.about p+p{margin-top:12px}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="bar" aria-hidden="true"></div>
+<button type="button" class="motion">動きを止める</button>
+
+<nav aria-label="ページ内の移動">
+  <div class="wrap glass"><a href="#ads">広告</a><a href="#gamezine">GAMEZINE</a><a href="#design">デザイン</a><a href="#profile">自己紹介</a></div>
+</nav>
+
+<main class="wrap">
+<section class="hero" id="top">
+  <div class="hero-top">
+  <div><span class="eyebrow">VIDEO CREATOR / DESIGNER</span><h1>今井 崇陽</h1><p class="who">動画と<span>デザイン</span>をつくる大学生です。</p></div>
+  <div class="orb" aria-hidden="true"><canvas></canvas></div>
+  </div>
+  <p class="intro">青山学院大学 総合文化政策学部（2029年3月卒業予定）。2025年4月に動画編集を始め、広告、雑誌メディア、映画の3つの現場で制作してきました。</p>
+  <div class="index">
+    <a class="glass" href="#ads"><img src="v/kami.jpg" alt=""><span><em>01</em><b>縦型の動画広告</b><small>株式会社ストラクト<br>2025年10月〜2026年12月</small><i><strong>累計 約10万DL</strong>140本以上を制作</i></span></a>
+    <a class="glass" href="#gamezine"><img src="https://i.ytimg.com/vi/EWWnxHCKdw4/oar2.jpg" alt=""><span><em>02</em><b>ショート動画</b><small>eスポーツマガジン GAMEZINE<br>2025年5月〜2026年3月</small><i>動画制作の基本を学ぶ</i></span></a>
+    <a class="glass" href="#design"><img src="v/kv_poster_yoko.jpg" alt=""><span><em>03</em><b>映画のポスター</b><small>大学の自主制作映画<br>『フウフのカタチ』</small><i>照明やSNSも担当</i></span></a>
+  </div>
+</section>
+
+<section class="chapter fade" id="ads">
+  <em>01</em>
+  <h2>縦型の動画広告</h2>
+  <p class="meta">株式会社ストラクト／動画制作担当／2025年10月〜2026年12月</p>
+  <p>ショッピングアプリ「DONDO」（旧PLUG）を広めるための、TikTokやInstagramなどに出す縦型広告です。企画・台本・撮影・出演・編集・AI動画まで担当しました。</p>
+</section>
+
+<section class="sub-sec" id="results">
+  <div class="stats">
+    <div class="glass"><b>約10万DL</b><span>制作した広告からの累計ダウンロード</span></div>
+    <div class="glass"><b>300円台</b><span>平均CPI（1インストールあたりの広告費）</span></div>
+    <div class="glass"><b>数百万回</b><span>広告の表示回数</span></div>
+  </div>
+  <p class="note">数字はおおよその値です。本数は冒頭違いなどの派生版を含みます。累計ダウンロードはPLUG時代を含む概数、CPIと表示回数は2026年の記録が残っている自分の制作分です。配信の運用は社内担当者と代理店が行いました。</p>
+</section>
+
+<section id="types">
+  <h2 class="fade"><span class="eyebrow">FORMATS</span>作ってきた動画</h2>
+  <div class="doing">
+    <div class="fade glass"><h3>紙芝居</h3><p>一枚絵を切り替えながら、ナレーションでアプリを紹介する動画。</p></div>
+    <div class="fade glass"><h3>スマホ実演</h3><p>スマホの操作を手元で見せる実写の動画。</p></div>
+    <div class="fade glass"><h3>本人出演</h3><p>自分がカメラの前に立って、アプリを紹介するプロモーション動画。</p></div>
+    <div class="fade glass"><h3>AI動画</h3><p>人物や場面をAIで作った動画。実写と組み合わせたものもあります。</p></div>
+  </div>
+</section>
+
+<section id="works">
+  <h2 class="fade"><span class="eyebrow">WORKS</span>作品</h2>
+  <p class="lead fade">これまでに制作した140本以上の広告から、9本を紹介します。</p>
+  <div class="grid" id="grid"></div>
+  <p class="note">動画は掲載用に軽くしています。動画内の価格やキャンペーンは配信当時の内容です。</p>
+</section>
+
+<section id="improve">
+  <h2 class="fade"><span class="eyebrow">IMPROVEMENT</span>改善の実例</h2>
+  <h3 class="case fade">実例1　冒頭の一言を変える</h3>
+  <p class="lead fade">本編の伝え方はそのままに、冒頭の一言だけを変えた2本を比べました。</p>
+  <div class="doing ab">
+    <div class="fade glass"><h3>A　後悔に共感</h3><p>「こっちの方が安くて損した…」</p><b>700円台</b><p>CPI（1インストールあたりの広告費）</p></div>
+    <div class="fade glass win"><h3>B　誰向けかを言い切る</h3><p>「どっちが安いか見比べてる人」</p><b>300円台</b><p>CPI（1インストールあたりの広告費）</p></div>
+  </div>
+  <p class="lead fade">わかったこと：冒頭で「自分のことだ」と思える呼びかけのほうが、安く獲得できました。</p>
+  <p class="note">全国の40歳以上に配信した、2026年12月上旬の約6日間の比較です。数字はおおよその値で、配信先や期間が変わると差は変わります。配信の運用は社内担当者と代理店が行いました。この2本の台本は上司が作り、制作を担当しました。</p>
+  <h3 class="case second fade">実例2　再生の速さを変える</h3>
+  <p class="lead fade">掃除機を相談する同じ内容の実演動画を、通常の速さと1.2倍速で比べました。</p>
+  <div class="doing ab">
+    <div class="fade glass"><h3>A　通常の速さ（43秒）</h3><p>冒頭で見続けた人の割合（フック率）</p><b>15%</b><p>継続率 2%</p></div>
+    <div class="fade glass win"><h3>B　1.2倍速（36秒）</h3><p>冒頭で見続けた人の割合（フック率）</p><b>34%</b><p>継続率 16%</p></div>
+  </div>
+  <p class="lead fade">わかったこと：テンポを上げると、冒頭で見続ける人も、続けて見る人も大きく増えました。</p>
+  <p class="note">2026年11月5日〜25日のTikTokでの、動画の見られ方の比較です。</p>
+</section>
+
+<section class="chapter fade" id="gamezine">
+  <em>02</em>
+  <h2>ショート動画</h2>
+  <p class="meta">eスポーツマガジン「GAMEZINE」／ショート動画制作担当／2025年5月〜2026年3月</p>
+  <p>GAMEZINE は、eスポーツを扱うフリーマガジンです。ここで先輩方に、動画への向き合い方やカットの細かさなど、動画制作の基本を教わりました。選手へのインタビューや誌面紹介の動画を制作しました。</p>
+</section>
+<section class="sub-sec">
+  <div class="yt">
+    <figure class="fade glass"><a href="https://www.youtube.com/shorts/EWWnxHCKdw4" target="_blank" rel="noopener"><span class="thumb"><img src="https://i.ytimg.com/vi/EWWnxHCKdw4/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/EWWnxHCKdw4/hqdefault.jpg'" alt="ハメコ。さんの一問一答【2XKO】 のサムネイル" loading="lazy"><i>▶</i></span></a><figcaption>ハメコ。さんの一問一答【2XKO】</figcaption></figure>
+    <figure class="fade glass"><a href="https://www.youtube.com/shorts/SrH-cf98GPw" target="_blank" rel="noopener"><span class="thumb"><img src="https://i.ytimg.com/vi/SrH-cf98GPw/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/SrH-cf98GPw/hqdefault.jpg'" alt="Ceros さん出演：2XKO スペシャル対談の紹介 のサムネイル" loading="lazy"><i>▶</i></span></a><figcaption>Ceros さん出演：2XKO スペシャル対談の紹介</figcaption></figure>
+    <figure class="fade glass"><a href="https://www.youtube.com/shorts/Z7NBXOYFkbw" target="_blank" rel="noopener"><span class="thumb"><img src="https://i.ytimg.com/vi/Z7NBXOYFkbw/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Z7NBXOYFkbw/hqdefault.jpg'" alt="Rex Regum Qeon 決勝後インタビュー（VCT 2025 Pacific Stage2 Finals Tokyo） のサムネイル" loading="lazy"><i>▶</i></span></a><figcaption>Rex Regum Qeon 決勝後インタビュー（VCT 2025 Pacific Stage2 Finals Tokyo）</figcaption></figure>
+  </div>
+  <p class="lead yt-more fade">ここに載せた3本の他にも、多数のショート動画を制作しています。</p>
+  <p class="note">画像を押すと YouTube（GAMEZINE 公式チャンネル）で再生します。</p>
+</section>
+
+<section class="chapter fade" id="design">
+  <em>03</em>
+  <h2>映画のポスター</h2>
+  <p class="meta">大学の自主制作映画『フウフのカタチ』／キービジュアル・ポスターデザイン</p>
+  <p>動画以外の新しい挑戦として、デザインに取り組みました。映画の顔になるキービジュアルとポスターを担当しています。撮影現場の照明、SNS、クラウドファンディングにも関わっています。</p>
+</section>
+<section class="sub-sec">
+  <div class="kv posters">
+    <figure class="fade glass"><a href="v/kv_poster_yoko.jpg" target="_blank"><img src="v/kv_poster_yoko.jpg" alt="映画『フウフのカタチ』ポスター 題字を横組みにした版" loading="lazy"></a><figcaption>ポスター（題字 横組み）</figcaption></figure>
+    <figure class="fade glass"><a href="v/kv_poster_tate.jpg" target="_blank"><img src="v/kv_poster_tate.jpg" alt="映画『フウフのカタチ』ポスター 題字を縦組みにした版" loading="lazy"></a><figcaption>ポスター（題字 縦組み）</figcaption></figure>
+  </div>
+  <div class="kv visuals">
+    <figure class="fade glass"><a href="v/kv_night.jpg" target="_blank"><img src="v/kv_night.jpg" alt="キービジュアル 夜の夫婦" loading="lazy"></a><figcaption>キービジュアル：夜の夫婦</figcaption></figure>
+    <figure class="fade glass"><a href="v/kv_door.jpg" target="_blank"><img src="v/kv_door.jpg" alt="キービジュアル 玄関の母娘" loading="lazy"></a><figcaption>キービジュアル：玄関の母娘</figcaption></figure>
+    <figure class="fade glass"><a href="v/kv_table.jpg" target="_blank"><img src="v/kv_table.jpg" alt="キービジュアル 食卓" loading="lazy"></a><figcaption>キービジュアル：食卓</figcaption></figure>
+  </div>
+  <p class="note">監督：生井凜／制作：青山学院大学 木ノ内ラボ。画像を押すと大きく表示します。</p>
+</section>
+
+<section id="doing">
+  <h2 class="fade"><span class="eyebrow">SKILLS</span>やっていること</h2>
+  <div class="doing">
+    <div class="fade glass"><h3>広告</h3><p>誰に何を伝えるかを決めて、台本、撮影、出演、編集、AI動画まで作ります。配信した数字を見て、冒頭や見せ方を変えた版も作ります。</p></div>
+    <div class="fade glass"><h3>動画</h3><p>ショート動画を制作します。カットの細かさなど、基本を大事にしながら、Premiere Pro、CapCut、Vrewで仕上げます。</p></div>
+    <div class="fade glass"><h3>映画</h3><p>自主制作映画で、ポスターとキービジュアルのデザイン、撮影の照明、SNSの統括、クラウドファンディングの監修をしています。</p></div>
+  </div>
+</section>
+<section id="profile">
+  <h2 class="fade"><span class="eyebrow">PROFILE</span>自己紹介</h2>
+  <div class="glass fade about">
+    <h3>今井 崇陽</h3>
+    <p>GAMEZINEで、先輩方に動画への向き合い方やカットの細かさを教わり、動画制作の基本を身につけました。株式会社ストラクトでは、縦型の動画広告を140本以上制作。大学の自主制作映画では、動画以外のデザインにも挑戦しています。</p>
+    <p>これまでの経験を活かして、何かに貢献できる働きをしたいと考えています。</p>
+    <dl>
+      <dt>生まれ</dt><dd>2005年生まれ</dd>
+      <dt>大学</dt><dd>青山学院大学 総合文化政策学部 総合文化政策学科（2029年3月卒業予定）</dd>
+      <dt>得意</dt><dd>本人出演の動画、AI動画（Seedance）、数字を見た改善、ショート動画の編集</dd>
+      <dt>趣味</dt><dd>ゲーム、ドラム</dd>
+      <dt>ツール</dt><dd>Premiere Pro、CapCut、Vrew、Photoshop、Seedance、Sora、Claude</dd>
+      <dt>連絡先</dt><dd><a href="mailto:takaaki.imai.051201@gmail.com">takaaki.imai.051201@gmail.com</a></dd>
+    </dl>
+    <h4>これまでの歩み</h4>
+    <ol class="history">
+      <li><time>2025年4月</time><div><b>動画編集を始める</b></div></li>
+      <li><time>2025年5月〜<br>2026年3月</time><div><b>eスポーツマガジン「GAMEZINE」</b>ショート動画の制作を担当し、動画制作の基本を学ぶ。</div></li>
+      <li><time>2025年10月〜<br>2026年12月</time><div><b>株式会社ストラクト</b>動画制作を担当。「PLUG」「DONDO」の縦型動画広告を制作。</div></li>
+      <li><time>現在</time><div><b>大学の自主制作映画</b>キービジュアルやポスターのデザイン、撮影の照明、SNSの統括、クラウドファンディングの監修を担当。</div></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<script>
+const WORKS = [
+  ['kami','とりあえずAmazon、大損してる','約5,000件','1件あたりの広告費（CPI）300円台','広告を見慣れた人の手を止める','低い声と一枚絵の切り替えで見せる','紙芝居'],
+  ['prime','もうすぐAmazonプライム感謝祭','数百件','1件あたりの広告費（CPI）400円台','セール前にアプリを入れてもらう','セール名から入り、損の金額を早く出す','スマホ実演・セール'],
+  ['hikaku','どっちが安いか見比べてる人','400件超','1件あたりの広告費（CPI）300円台','比べる手間がなくなると伝える','冒頭で「誰向けか」を言い切る','スマホ実演'],
+  ['vac','まだ自分で探して買ってるの？','掃除機の価格比較','','話しかけるだけで安く買えると伝える','掃除機がいくら安くなったかを先に見せる','スマホ実演'],
+  ['ura29','この裏技、知ってる？','アプリの裏技','','キープと共有の使い方を裏技として伝える','カメラに向かって自分で問いかける','本人出演'],
+  ['cb32','こんなに戻ってくるのに知らない人多すぎ','キャッシュバック','','開くだけでお知らせが出ることを伝える','やり方を3つに区切って見せる','本人出演'],
+  ['soudan','どれを買えばいいか決められない人','買い物の相談機能','','迷う時間をAIへの相談で減らせると伝える','誰向けかを言い切り、AIで作った背景に相談画面を重ねる','AI動画'],
+  ['tv','PLUGっていうアプリが神すぎる','100件超','CPI 600円台（TV切り抜き風の合計）','30〜40代のポイ活層に伝える','ニュース番組のような見せ方にする','テレビ番組風'],
+  ['cyber','まさかそのまま使ってないよな!?','撮影なしのVlog風','','撮影なしで話すVlog風を作る','AI人物とスマホ手元の実写を合わせる','AI動画']
+];
+// 作品ごとの担当と尺
+const ROLE = {
+  kami:['台本を含めてすべて自分','36秒'],
+  prime:['台本を含めてすべて自分','36秒'],
+  hikaku:['制作・編集（台本は上司）','32秒'],
+  vac:['制作・編集（台本は上司）','35秒'],
+  ura29:['上司がAIで作った台本の調整・制作・出演','29秒'],
+  cb32:['上司がAIで作った台本の調整・制作・出演','31秒'],
+  soudan:['AIで作った台本の調整・制作（背景映像はSeedance）','24秒'],
+  tv:['すべて自分','51秒'],
+  cyber:['すべて自分（AI映像はSeedance）','40秒']
+};
+document.getElementById('grid').innerHTML = WORKS.map(([id,title,big,small,aim,idea,type]) => `
+<article class="work fade"><div class="card glass"><div class="type">${type}</div>
+  <div class="phone"><div class="screen">
+    <video playsinline muted loop preload="metadata" poster="v/${id}.jpg" src="v/${id}.mp4" aria-label="${title}"></video>
+    <img src="v/${id}.jpg" alt="">
+    <button type="button" class="play">▶ 音ありで見る</button>
+  </div></div>
+  <div class="label">${small ? 'アプリのインストール数' : 'この動画で伝えたこと'}</div><div class="res">${big}</div><div class="sub">${small || '&nbsp;'}</div>
+  <h3>「${title}」</h3>
+  <div class="how"><div><b>狙い</b><span>${aim}</span></div><div><b>工夫</b><span>${idea}</span></div><div><b>担当</b><span>${ROLE[id][0]}</span></div><div><b>尺</b><span>${ROLE[id][1]}</span></div></div>
+</div></article>`).join('');
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const videos = [...document.querySelectorAll('video')];
+
+// 「音ありで見る」で最初から再生。ほかの動画は止める
+document.querySelectorAll('.screen').forEach(s => {
+  const v = s.querySelector('video'), b = s.querySelector('.play');
+  b.addEventListener('click', () => {
+    v.currentTime = 0; v.muted = false; v.loop = false; v.controls = true; b.hidden = true; v.play();
+  });
+  v.addEventListener('play', () => { if(!v.muted) videos.forEach(o => o!==v && o.pause()); });
+});
+
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const appear = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('in'); appear.unobserve(e.target); }
+  }), {threshold:.12});
+  document.querySelectorAll('.fade').forEach(el => appear.observe(el));
+
+  // 画面に入った動画は無音で動かし、外れたら止める
+  const auto = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if(!e.isIntersecting) v.pause();
+    else if(!calm && !v.controls) v.play().catch(()=>{});
+  }), {threshold:.6});
+  videos.forEach(v => auto.observe(v));
+}
+// 立体の枠と光る芯。スクロールすると回転が進み、ときどき画面がずれる
+const root = document.documentElement, bar = document.querySelector('.bar'), stop = document.querySelector('.motion');
+const orb = document.querySelector('.orb canvas'), ctx = orb.getContext('2d');
+let still = false, seen = true, clock = 0, last = 0;
+const P = [-1,-1/3,1/3,1], LINES = [];
+for(const a of P) for(const b of P){ LINES.push([[-1,a,b],[1,a,b]],[[a,-1,b],[a,1,b]],[[a,b,-1],[a,b,1]]); }
+const TAGS = [['PLAN / 企画',[-1,1,1]],['SHOOT / 撮影',[1,1,-1]],['EDIT / 編集',[-1,-1,-1]],['AI / 生成',[1,-1,1]]];
+function draw(){
+  const size = orb.clientWidth, dpr = Math.min(devicePixelRatio||1,2);
+  if(orb.width !== Math.round(size*dpr)){ orb.width = orb.height = Math.round(size*dpr); }
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,size,size);
+  const ry = clock*.45 + scrollY*.004, rx = .55 + Math.sin(clock*.3)*.12, mid = size/2, s = size*.23;
+  const to2d = ([x,y,z]) => {
+    const x1 = x*Math.cos(ry)+z*Math.sin(ry), z1 = -x*Math.sin(ry)+z*Math.cos(ry);
+    const y1 = y*Math.cos(rx)-z1*Math.sin(rx), z2 = y*Math.sin(rx)+z1*Math.cos(rx), k = 4.5/(4.5+z2);
+    return [mid+x1*s*k, mid-y1*s*k];
+  };
+  ctx.globalCompositeOperation = 'lighter';
+  const pulse = 1 + Math.sin(clock*2.2)*.07, g = ctx.createRadialGradient(mid,mid,0,mid,mid,size*.34*pulse);
+  g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.22,'rgba(255,214,150,.95)'); g.addColorStop(.42,'rgba(255,120,40,.45)'); g.addColorStop(1,'rgba(255,60,120,0)');
+  ctx.fillStyle = g; ctx.fillRect(0,0,size,size);
+  for(const [dx,color] of [[-2.5,'rgba(255,60,120,.45)'],[2.5,'rgba(60,200,255,.45)'],[0,'rgba(255,240,220,.85)']]){
+    ctx.strokeStyle = color; ctx.lineWidth = dx ? 1 : 1.3; ctx.beginPath();
+    for(const [a,b] of LINES){ const p = to2d(a), q = to2d(b); ctx.moveTo(p[0]+dx,p[1]); ctx.lineTo(q[0]+dx,q[1]); }
+    ctx.stroke();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.font = '700 11px Consolas, monospace'; ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.fillStyle = '#fff'; ctx.lineWidth = 1;
+  for(const [name,v] of TAGS){
+    const [x,y] = to2d(v), w = ctx.measureText(name).width;
+    const tx = Math.max(4, Math.min(size-w-4, x + (x<mid ? -w-6 : 6))), ty = Math.max(14, y-12);
+    ctx.strokeRect(x-5,y-5,10,10); ctx.fillText(name,tx,ty);
+  }
+  // 数秒に一度、横に裂ける
+  if(clock % 5 > 4.7){
+    for(let i=0;i<6;i++){
+      const y = Math.random()*orb.height, h = 4+Math.random()*24*dpr;
+      ctx.drawImage(orb, 0,y,orb.width,h, (Math.random()-.5)*36, y/dpr, size, h/dpr);
+    }
+  }
+}
+function tick(now){
+  if(!still && seen){ clock += Math.min(.05,(now-last)/1000 || 0); draw(); }
+  last = now; requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+if('IntersectionObserver' in window) new IntersectionObserver(es => seen = es[0].isIntersecting).observe(orb);
+
+const glow = document.querySelector('.bg'), works = document.getElementById('works');
+const progress = () => {
+  bar.style.transform = `scaleX(${scrollY/Math.max(1,root.scrollHeight-innerHeight)})`;
+  glow.style.opacity = Math.max(0, Math.min(1, 1 - (works.getBoundingClientRect().top - innerHeight*.2)/(innerHeight*.6)));
+};
+progress();
+addEventListener('scroll', progress, {passive:true});
+addEventListener('resize', () => { progress(); draw(); });
+stop.addEventListener('click', () => { still = !still; root.classList.toggle('still', still); stop.textContent = still ? '動きを再開' : '動きを止める'; });
+
+</script>
+</body>
+</html>
